@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Root Colors */
+:root {
+  --bg: #1f1f23;
+  --text: #2ba0f2;
+  --calc-bg: rgba(22,24,26,0.6);
+  --btn-clear: rgba(73,84,92,0.75);
+  --btn-num: rgba(31,31,35,0.6);
+  --btn-op: rgba(0,92,179,0.75);
+  --white: #f5f5f5;
+}
+
+/* Body */
+body {
+  background-color: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Calculator Container */
+.calculator {
+  background: var(--calc-bg);
+  backdrop-filter: blur(18px);
+  width: 320px;
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5),
+              inset 0 0 1px rgba(255,255,255,0.2);
+}
+
+/* Display */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  height: 60px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.05);
+}
+
+.display1 {
+  color: var(--white);
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.display2 {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Keys Grid */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Base Buttons */
+.keys button {
+  height: 45px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Clear Buttons */
+.clear {
+  background: var(--btn-clear);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Number Buttons */
+.number {
+  background: var(--btn-num);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Operator Buttons */
+.operator {
+  background: var(--btn-op);
+  color: var(--white);
+  box-shadow: 0 0 12px rgba(0,92,179,0.6);
+}
+
+/* Hover + Active Effects */
+.keys button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.2);
+}
+
+.keys button:active {
+  transform: scale(0.94);
+}
